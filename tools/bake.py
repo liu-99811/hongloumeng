@@ -9,19 +9,19 @@ W, H = 2047, 1152
 OUT = os.path.join(ROOT, 'public/assets/frames')
 
 BG = {
-    'street': '素材/scenes/03_ningrongjie.png',
-    'gate': '素材/scenes/04_chuihuamen.png',
-    'jiamu0': '素材/scenes/05_jiamu_day.png',
-    'jiamu2': '素材/scenes/06_jiamu_dinner.png',
-    'jiashe': '素材/scenes/09_jiashe.png',
-    'jiashe_plain': '素材/scenes/09_jiashe_人群版.png',
-    'rongxi': '素材/scenes/07_rongxitang_近景.png',
-    'ear': '素材/scenes/08_wangfuren.png',
-    'night': '素材/scenes/11_bishachu.png',
-    'boat': '素材/scenes/00_boat.png',
-    'jiamu': '素材/scenes/05_jiamu_day.png',
+    'street': 'assets/scenes/03_ningrongjie.png',
+    'gate': 'assets/scenes/04_chuihuamen.png',
+    'jiamu0': 'assets/scenes/05_jiamu_day.png',
+    'jiamu2': 'assets/scenes/06_jiamu_dinner.png',
+    'jiashe': 'assets/scenes/09_jiashe.png',
+    'jiashe_plain': 'assets/scenes/09_jiashe_人群版.png',
+    'rongxi': 'assets/scenes/07_rongxitang_近景.png',
+    'ear': 'assets/scenes/08_wangfuren.png',
+    'night': 'assets/scenes/11_bishachu.png',
+    'boat': 'assets/scenes/00_boat.png',
+    'jiamu': 'assets/scenes/05_jiamu_day.png',
 }
-SPR = {k: os.path.join(ROOT, '素材/sprites', v + '.png') for k, v in {
+SPR = {k: os.path.join(ROOT, 'assets/sprites', v + '.png') for k, v in {
     'daiyu': 'daiyu', 'fengjie': 'fengjie', 'baoyu_jian': 'baoyu_jian_new',
     'baoyu_jia': 'baoyu_jia_norm', 'baoyu_jian2': 'baoyu_jian_new', 'wang_furen': 'wang_furen', 'popo': 'popo',
     'xiaoyatou': 'xiaoyatou', 'jiamu_zuo': 'jiamu_zuo',
@@ -33,7 +33,7 @@ SPR = {k: os.path.join(ROOT, '素材/sprites', v + '.png') for k, v in {
 _cache, _bgcache = {}, {}
 def spr(key):
     if key not in _cache:
-        path = SPR.get(key) or os.path.join(ROOT, '素材/sprites', key + '.png')
+        path = SPR.get(key) or os.path.join(ROOT, 'assets/sprites', key + '.png')
         im = Image.open(path).convert('RGBA')
         bb = im.getchannel('A').getbbox()
         _cache[key] = im.crop(bb) if bb else im

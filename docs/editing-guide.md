@@ -21,7 +21,7 @@ pnpm bake       # → public/assets/frames/*.jpg
 2. 抠图去白底，得到透明 PNG；
 3. **对齐尺寸**：裁 alpha bbox，按「头部宽度与原立绘头部宽度相等」缩放（必要时改用 bbox 高度对齐），
    误差控制在 1–4%；
-4. 存到 `素材/sprites/基础名_表情.png`，例如 `jiamu_jin_ku3.png`、`baoyu_jia_nu3.png`；
+4. 存到 `assets/sprites/基础名_表情.png`，例如 `jiamu_jin_ku3.png`、`baoyu_jia_nu3.png`；
 5. 在 `tools/bake.py` 的 `SCHED` 里引全名：`_e('第四幕名', 3, ('jiamu_jin','ku3'))`。
 
 表情一旦设定会**粘滞到本幕结束**，这是刻意的：避免人物闭口当听者时忽然变回默认脸。
@@ -40,7 +40,7 @@ pnpm bake       # → public/assets/frames/*.jpg
 
 ## 4. 改底图
 
-底图放 `素材/scenes/`，在 `tools/bake.py` 的 `BG` 字典里登记别名，幕配置用别名引用。
+底图放 `assets/scenes/`，在 `tools/bake.py` 的 `BG` 字典里登记别名，幕配置用别名引用。
 底图尺寸 2047×1152；换底图不要改构图比例，否则对话框和立绘位置会一起歪。
 
 ## 5. 看效果

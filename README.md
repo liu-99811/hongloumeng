@@ -28,10 +28,10 @@ tools/
   make_script.py                                      剧本源 → public/data/script.json
   bake.py                                             底图 + 立绘 → public/assets/frames
   build_single.py                                     帧图内联 → dist/单文件版
-素材/
-  scenes/                                             舞台底图（烘焙用，不打进前端包）
+assets/                                              源素材（烘焙用，不打进前端包）
+  scenes/                                             舞台底图 2047×1152
   sprites/                                            人物立绘透明底 PNG，含表情变体
-docs/改动指南.md                                       改台词、改表情、改站位怎么下手
+docs/editing-guide.md                                 改台词、改表情、改站位怎么下手
 （dist/ 构建产物，不入库）
 ```
 
