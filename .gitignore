@@ -1,0 +1,17 @@
+# 依赖与构建产物
+node_modules/
+dist/
+dist-ssr/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 系统
+.DS_Store
+*.log
+*.zip
+
+# 单文件分发包（由 pnpm pack:single 生成）
+红楼梦第三回_视觉小说.html

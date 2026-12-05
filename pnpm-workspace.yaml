@@ -1,0 +1,6 @@
+packages:
+  - '.'
+
+# 允许 esbuild 在安装时执行自己的安装脚本（Vite 依赖）
+allowBuilds:
+  esbuild: true
