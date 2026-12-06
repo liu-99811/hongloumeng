@@ -3,7 +3,8 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "packageManager": "pnpm@11.7.0",
+  "engines": { "node": ">=20" },
+  "packageManager": "pnpm@9.15.9",
   "description": "红楼梦 · 第三回 林黛玉进贾府 —— 逐句烘焙的网页视觉小说",
   "scripts": {
     "dev": "vite",
