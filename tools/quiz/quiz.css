@@ -1,0 +1,10 @@
+#rewindbtn{position:absolute;left:.80em;top:.75em;z-index:12;font:inherit;font-size:.72em;
+  padding:.25em .85em;border-radius:2em;border:1px solid rgba(255,255,255,.45);
+  background:rgba(28,22,16,.46);color:#f4e9d6;cursor:pointer;letter-spacing:.05em;
+  backdrop-filter:blur(2px)}
+#rewindbtn:hover{background:rgba(28,22,16,.66)}
+#skipbtn{position:absolute;right:.80em;top:.75em;z-index:12;font:inherit;font-size:.72em;
+  padding:.25em .85em;border-radius:2em;border:1px solid rgba(255,255,255,.45);
+  background:rgba(28,22,16,.46);color:#f4e9d6;cursor:pointer;letter-spacing:.05em;
+  backdrop-filter:blur(2px)}
+#skipbtn:hover{background:rgba(28,22,16,.66)}
