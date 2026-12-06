@@ -17,6 +17,8 @@ export interface RawAct {
   t: string
   /** 底图标识 */
   bg: string
+  /** 背景音乐标识（main / warm / first / night），空则不播 */
+  m?: string
   lines: RawLine[]
 }
 
@@ -34,4 +36,6 @@ export interface Line {
   a: string
   /** 幕名 */
   t: string
+  /** 背景音乐标识 */
+  m: string
 }

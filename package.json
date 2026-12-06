@@ -9,9 +9,10 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "bake": "python3 tools/bake.py",
-    "script": "python3 tools/make_script.py",
-    "pack:single": "python3 tools/build_single.py"
+    "bake": "python tools/bake.py",
+    "script": "python tools/make_script.py",
+    "pack:single": "node tools/build_single.mjs",
+    "quiz": "node tools/quiz/apply.mjs dist/红楼梦第三回_视觉小说.html"
   },
   "dependencies": {
     "react": "^19.1.0",

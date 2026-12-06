@@ -13,5 +13,9 @@ __pycache__/
 *.log
 *.zip
 
+# vscode
+.vscode
+
+
 # 单文件分发包（由 pnpm pack:single 生成）
 红楼梦第三回_视觉小说.html

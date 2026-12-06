@@ -16,6 +16,7 @@ export async function loadScript(): Promise<Line[]> {
         g: ln.g ?? '',
         a: act.n,
         t: act.t,
+        m: act.m ?? '',
       })
     }
   }

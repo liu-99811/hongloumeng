@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 """把 public/assets/frames/*.jpg 与 public/data/script.json 合成单文件 HTML。
 
-分发用：整本读物一个文件，双击就能看，不依赖服务器。
-（工程本身用 Vite；这个脚本只负责出「单文件版」，输出到 dist/。）
+注意：单文件打包已迁移到 build_single.mjs（帧图 + 背景音乐一起内联，且不依赖 Python），
+本脚本仅作历史参考，pnpm pack:single 走的是 Node 版。
 """
 import os, json, base64
 

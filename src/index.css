@@ -131,6 +131,37 @@ body,
   color: rgb(58 46 34 / 55%);
 }
 
+/* 背景音乐开关：右侧边缘居中，避开右上角的重看/答题按钮 */
+.bgm {
+  position: absolute;
+  right: 1.1%;
+  top: 50%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9em;
+  height: 1.9em;
+  border: 1px solid rgb(120 100 80 / 40%);
+  border-radius: 50%;
+  background: rgb(240 231 213 / 55%);
+  color: #6b5741;
+  font-size: 0.78em;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: opacity 0.2s, background 0.2s;
+}
+
+.bgm:hover {
+  background: rgb(240 231 213 / 90%);
+}
+
+.bgm.off {
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+
 /* 开始遮罩 */
 .veil {
   position: absolute;

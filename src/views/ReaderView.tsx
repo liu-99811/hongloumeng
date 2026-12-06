@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef } from 'react'
 import type { Line } from '../data/types'
 import { frameUrls } from '../lib/frames'
 import { fitFont } from '../lib/fitFont'
+import { useBgm } from '../lib/bgm'
 
 interface Props {
   lines: Line[]
@@ -28,6 +29,7 @@ export function ReaderView({ lines, fontSize }: Props) {
   const cur = useRef(-1)
   const timer = useRef<number | null>(null)
   const started = useRef(false)
+  const { muted, toggleMute, playTrack, nudge } = useBgm()
 
   /** 只在图片完整解码后才画：canvas 单层绘制是原子操作，不会出现绿帧或空帧 */
   const paint = useCallback(
@@ -115,12 +117,14 @@ export function ReaderView({ lines, fontSize }: Props) {
       }
       paint(k)
       type(d.x, !d.n)
+      playTrack(d.m)
       cur.current = k
     },
-    [lines, paint, type],
+    [lines, paint, type, playTrack],
   )
 
   const next = useCallback(() => {
+    nudge()
     if (!started.current) {
       started.current = true
       veilRef.current?.classList.add('gone')
@@ -145,7 +149,7 @@ export function ReaderView({ lines, fontSize }: Props) {
       return
     }
     show(cur.current + 1)
-  }, [lines, flush, show])
+  }, [lines, flush, show, nudge])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -186,6 +190,18 @@ export function ReaderView({ lines, fontSize }: Props) {
     <div className="stage" onClick={next}>
       <canvas ref={canvasRef} className="art" width={1050} height={452} />
       <div ref={actRef} className="act" />
+      <button
+        type="button"
+        className={muted ? 'bgm off' : 'bgm'}
+        title={muted ? '打开背景音乐' : '关闭背景音乐'}
+        aria-label={muted ? '打开背景音乐' : '关闭背景音乐'}
+        onClick={(e) => {
+          e.stopPropagation()
+          toggleMute()
+        }}
+      >
+        ♪
+      </button>
 
       <div className="panel">
         <div ref={tagRef} className="tag hide">

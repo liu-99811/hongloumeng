@@ -47,7 +47,8 @@ pnpm bake       # → public/assets/frames/*.jpg
 
 ```bash
 pnpm dev          # 开发预览
-pnpm pack:single  # 出单文件版，双击验证
+pnpm pack:single  # 出单文件版（帧图 + 音乐内联），双击验证
+pnpm quiz         # 给单文件成品装回随堂小测
 ```
 
 校对单句时，浏览器控制台可以直接跳：
@@ -85,3 +86,23 @@ python3 tools/quiz/apply.py dist/红楼梦第三回_视觉小说.html
 **存档**：四题各一条记录写 `localStorage['hlm3.quiz.v1']`，输入即存（防抖 300 毫秒）。导出会生成一个 txt，末尾带 `#SYNC#` 加 base64 的 JSON，导入按这段恢复。
 
 **门槛**：只有「敷衍识别」是硬拦（纯数字、连续重复字、整句应付、照抄题干）；关键词命中不足只提示，学生点「仍然提交」照样放行，状态记 `unmatched`。
+
+## 8. 背景音乐
+
+四段音乐按幕循环播放，换幕时旧曲淡出、新曲淡入（900ms），右侧边缘的 ♪ 按钮控制静音。
+
+**曲目文件**：发布用的是 `public/music/` 下的英文名 WAV，原始文件留在 `music/`：
+
+| 标识 | 文件 | 对应情景 |
+| --- | --- | --- |
+| `main` | main.wav（A_主线） | 舟中送别、弃舟登岸、垂花门、凤姐登场、拜大舅、拜二舅 |
+| `warm` | warm.wav（B_温情） | 祖孙相见、晚膳 |
+| `first` | first.wav（C_初见） | 宝玉初见、摔玉 |
+| `night` | night.wav（D_夜深） | 碧纱橱夜 |
+
+**怎么改**：每幕的音乐写在 `tools/make_script.py` 的 `ACTS` 里，字段 `'m'`，例如
+`{'n': '第四幕', 't': '祖孙相见', 'bg': 'jiamu0', 'm': 'warm', ...}`；改完跑 `pnpm script`。
+换曲、调音量、改淡化时长在 `src/lib/bgm.ts`（`TRACKS` / `VOLUME` / `FADE_MS`）。
+
+**注意**：单文件版是另一套内联逻辑，`tools/build_single.mjs` 里的 `MU` 曲目表和
+`VOL` / `FADE` 常量要和 `src/lib/bgm.ts` 保持一致；新增曲目时要两处都登记。
